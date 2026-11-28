@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&lt;glossarist-term&gt; demo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+      max-width: 46rem;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.5rem; }
+    p.lead { color: #555; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #12141a; color: #e6e8ee; }
+      p.lead { color: #9aa1af; }
+    }
+    glossarist-term {
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>&lt;glossarist-term&gt; demo</h1>
+  <p class="lead">
+    Three live cards against the production Glossarist API
+    (<code>https://vocab.oimlsmart.org</code> — read-only GETs, CORS enabled).
+    Serve this directory and reload; concepts are cached per browser session.
+  </p>
+
+  <glossarist-term
+    base="https://vocab.oimlsmart.org"
+    register="vim-2012"
+    uuid="1.6"
+    lang="eng">
+  </glossarist-term>
+
+  <glossarist-term
+    base="https://vocab.oimlsmart.org"
+    register="vim-2012"
+    uuid="5.1"
+    lang="fra">
+  </glossarist-term>
+
+  <glossarist-term
+    base="https://vocab.oimlsmart.org"
+    register="cie-2020"
+    uuid="17-31-129"
+    lang="eng">
+  </glossarist-term>
+
+  <script type="module" src="./dist/glossarist-term.esm.js"></script>
+</body>
+</html>

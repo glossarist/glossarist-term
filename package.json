@@ -1,0 +1,54 @@
+{
+  "name": "@glossarist/glossarist-term",
+  "version": "0.0.0",
+  "description": "Embeddable terminology card web component for Glossarist registers",
+  "type": "module",
+  "main": "dist/glossarist-term.iife.js",
+  "module": "dist/glossarist-term.esm.js",
+  "types": "dist/glossarist-term.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/glossarist-term.d.ts",
+      "import": "./dist/glossarist-term.esm.js",
+      "default": "./dist/glossarist-term.iife.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && esbuild src/glossarist-term.ts --bundle --format=esm --target=es2020 --minify --outfile=dist/glossarist-term.esm.js && esbuild src/glossarist-term.ts --bundle --format=iife --target=es2020 --minify --global-name=GlossaristTerm --outfile=dist/glossarist-term.iife.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "glossarist",
+    "terminology",
+    "web-component",
+    "custom-element",
+    "vocabulary"
+  ],
+  "license": "BSD-2-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glossarist/glossarist-term.git"
+  },
+  "homepage": "https://glossarist.org",
+  "bugs": {
+    "url": "https://github.com/glossarist/glossarist-term/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "happy-dom": "^18.0.1",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.4"
+  }
+}
