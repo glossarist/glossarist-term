@@ -98,7 +98,11 @@ export function cacheKey(base: string, register: string, uuid: string): string {
 }
 
 function stripTrailingSlash(url: string): string {
-  return url.replace(/\/+$/, '');
+  // Linear trim without regex: `base` is uncontrolled input and regexes on
+  // repeated-character runs get flagged (correctly) as polynomial ReDoS.
+  let result = url;
+  while (result.endsWith('/')) result = result.slice(0, -1);
+  return result;
 }
 
 /**
