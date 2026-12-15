@@ -8,6 +8,8 @@ framework, no build step on the consumer side — and it fetches a concept from
 a Glossarist API deployment and renders it as a self-contained, Shadow-DOM
 scoped card with light/dark `prefers-color-scheme` support.
 
+> **Documentation:** <https://www.glossarist.org/docs/software/glossarist-term> — part of the [Glossarist suite](https://www.glossarist.org/docs/software/) (8 products, one concept model).
+
 ## Usage
 
 Add the IIFE build (it auto-registers the element) and place a
